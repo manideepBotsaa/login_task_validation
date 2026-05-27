@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Login</h1>
+        
+        <div class="success-message" id="successMessage">
+            Login successful!
+        </div>
+        
+        <form id="loginForm" novalidate>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email">
+                <div class="error-message" id="emailError"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password">
+                <div class="error-message" id="passwordError"></div>
+            </div>
+            
+            <button type="submit">Login</button>
+        </form>
+    </div>
+    
+    <script>
+        const f = document.getElementById('loginForm');
+        const e = document.getElementById('email');
+        const p = document.getElementById('password');
+        const ee = document.getElementById('emailError');
+        const pe = document.getElementById('passwordError');
+        const sm = document.getElementById('successMessage');
+
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        const clearErr = (input, err) => {
+            err.classList.remove('show');
+            input.classList.remove('error');
+        };
+
+        e.addEventListener('input', () => clearErr(e, ee));
+        p.addEventListener('input', () => clearErr(p, pe));
+
+        const showErr = (input, err, msg) => {
+            err.textContent = msg;
+            err.classList.add('show');
+            input.classList.add('error');
+        };
+
+        f.addEventListener('submit', ev => {
+            ev.preventDefault();
+            clearErr(e, ee); clearErr(p, pe); sm.classList.remove('show');
+
+            let ok = true;
+
+            if (!e.value.trim()) { showErr(e, ee, 'Email is required'); ok = false; }
+            else if (!re.test(e.value)) { showErr(e, ee, 'Please enter a valid email address'); ok = false; }
+
+            if (!p.value.trim()) { showErr(p, pe, 'Password is required'); ok = false; }
+            else if (p.value.length < 6) { showErr(p, pe, 'Password must be at least 6 characters'); ok = false; }
+
+            if (ok) { sm.classList.add('show'); f.reset(); }
+        });
+    </script>
+</body>
+</html>
